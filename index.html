@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUA Glamour - Booking & Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #e5b2a0;
+            --soft-nude: #fdf5f2;
+            --black: #1a1a1a;
+            --gold-dark: #b8860b;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-nude);
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--white);
+            max-width: 500px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid var(--rose-gold);
+        }
+
+        /* Header */
+        .header {
+            background: var(--black);
+            color: var(--rose-gold);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0.8;
+        }
+
+        /* Form Content */
+        .content {
+            padding: 25px;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-left: 4px solid var(--rose-gold);
+            padding-left: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        /* Radio Card Style */
+        .option-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .card-option {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-option:hover {
+            border-color: var(--rose-gold);
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: var(--black);
+        }
+
+        .card-option input {
+            margin-left: 10px;
+        }
+
+        .selected-card {
+            background: var(--soft-nude);
+            border-color: var(--rose-gold);
+        }
+
+        /* Dropdown Style */
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 1rem;
+        }
+
+        /* Bottom Sticky Total */
+        .footer-total {
+            background: var(--white);
+            border-top: 2px solid var(--rose-gold);
+            padding: 25px;
+            text-align: center;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .total-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        /* Button WhatsApp */
+        .btn-booking {
+            background: var(--black);
+            color: var(--rose-gold);
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-booking:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsif HP */
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>LUXE MUA</h1>
+        <p>Professional Makeup Artist</p>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h3>Pilih Paket</h3>
+            <div class="option-group">
+                <label class="card-option" onclick="selectPackage(this)">
+                    <div>
+                        <strong>Wedding Makeup</strong><br>
+                        <small>Exclusive bridal look</small>
+                    </div>
+                    <span>Rp 2.500.000 <input type="radio" name="package" value="2500000" data-name="Wedding Makeup" checked></span>
+                </label>
+                <label class="card-option" onclick="selectPackage(this)">
+                    <div>
+                        <strong>Graduation</strong><br>
+                        <small>Fresh & flawless look</small>
+                    </div>
+                    <span>Rp 500.000 <input type="radio" name="package" value="500000" data-name="Graduation"></span>
+                </label>
+                <label class="card-option" onclick="selectPackage(this)">
+                    <div>
+                        <strong>Photoshoot</strong><br>
+                        <small>High definition makeup</small>
+                    </div>
+                    <span>Rp 750.000 <input type="radio" name="package" value="750000" data-name="Photoshoot"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Tambahan (Add-ons)</h3>
+            <div class="option-group">
+                <label class="card-option">
+                    <span>Retouch Makeup (+150rb)</span>
+                    <input type="checkbox" class="addon" value="150000" data-name="Retouch Makeup">
+                </label>
+                <label class="card-option">
+                    <span>Retouch Hijabdo/Hairdo (+100rb)</span>
+                    <input type="checkbox" class="addon" value="100000" data-name="Retouch Hijabdo">
+                </label>
+                <label class="card-option">
+                    <span>Full Day Standby (+500rb)</span>
+                    <input type="checkbox" class="addon" value="500000" data-name="Full Day Standby">
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Transportasi</h3>
+            <select id="transport" onchange="calculateTotal()">
+                <option value="0" data-name="Jarak 1-5 km (Free)">1 - 5 km (Free)</option>
+                <option value="50000" data-name="Jarak >5-20 km (50rb)">> 5 - 20 km (+ Rp 50.000)</option>
+                <option value="200000" data-name="Luar Jabodetabek (200rb)">Luar Jabodetabek (+ Rp 200.000)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="footer-total">
+        <p class="total-label">Estimasi Biaya:</p>
+        <div class="total-price" id="display-total">Rp 2.500.000</div>
+        <button class="btn-booking" onclick="sendWhatsApp()">Booking Sekarang</button>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        // Ambil Paket
+        const packageEl = document.querySelector('input[name="package"]:checked');
+        let total = parseInt(packageEl.value);
+
+        // Ambil Add-ons
+        const addons = document.querySelectorAll('.addon:checked');
+        addons.forEach(item => {
+            total += parseInt(item.value);
+        });
+
+        // Ambil Transport
+        const transport = document.getElementById('transport');
+        total += parseInt(transport.value);
+
+        // Format Rupiah
+        document.getElementById('display-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        
+        return { total, packageEl, addons, transport };
+    }
+
+    // Visual feedback untuk radio button
+    function selectPackage(element) {
+        document.querySelectorAll('.card-option').forEach(card => card.classList.remove('selected-card'));
+        element.classList.add('selected-card');
+        calculateTotal();
+    }
+
+    // Event listener untuk semua input agar real-time
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', calculateTotal);
+    });
+
+    function sendWhatsApp() {
+        const data = calculateTotal();
+        const phoneNumber = "628123456789"; // GANTI DENGAN NOMOR WA KAMU
+        
+        // Menyusun List Add-ons
+        let addonList = "";
+        data.addons.forEach(item => {
+            addonList += `- ${item.getAttribute('data-name')}\n`;
+        });
+        if(addonList === "") addonList = "- Tidak ada\n";
+
+        // Ambil nama transport yang dipilih
+        const transportName = data.transport.options[data.transport.selectedIndex].getAttribute('data-name');
+
+        const message = `Halo Luxe MUA, saya ingin booking:\n\n` +
+                        `*Paket:* ${data.packageEl.getAttribute('data-name')}\n` +
+                        `*Add-ons:*\n${addonList}` +
+                        `*Transport:* ${transportName}\n\n` +
+                        `*Total Estimasi:* Rp ${data.total.toLocaleString('id-ID')}\n\n` +
+                        `Mohon info ketersediaan tanggalnya ya, Kak!`;
+
+        const encodedMessage = encodeURIComponent(message);
+        window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    }
+
+    // Inisialisasi awal
+    calculateTotal();
+</script>
+
+</body>
+</html>
